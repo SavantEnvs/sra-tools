@@ -1,0 +1,13 @@
+project: savantenvs/sra-tools
+target: copycat
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/copycat/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/sra/bin/copycat.3.4.1 -f -x cat.xml @@ dest
+    timeout: 10
+    env:
+      HOME: /tmp
+      LC_ALL: C
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg

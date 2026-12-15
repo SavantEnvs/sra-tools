@@ -1,0 +1,14 @@
+project: savantenvs/sra-tools
+target: sam-analyze
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sam-analyze/testsuite
+cmds:
+  - cmd: '/mayhem/mayhem/out/sra/bin/sam-analyze -i @@ -d=:memory: -a'
+    timeout: 10
+    max_length: 65536
+    env:
+      HOME: /tmp
+      LC_ALL: C
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg

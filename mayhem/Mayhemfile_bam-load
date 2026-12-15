@@ -1,0 +1,13 @@
+project: savantenvs/sra-tools
+target: bam-load
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bam-load/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/sra/bin/bam-load.3.4.1 -o out.sra @@
+    timeout: 10
+    max_length: 65536
+    env:
+      HOME: /tmp
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg

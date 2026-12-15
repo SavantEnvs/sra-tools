@@ -1,0 +1,13 @@
+project: savantenvs/sra-tools
+target: latf-load
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/latf-load/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/sra/bin/latf-load.3.4.1 --quality PHRED_33 -o out.sra @@
+    timeout: 10
+    env:
+      HOME: /tmp
+      LC_ALL: C
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg

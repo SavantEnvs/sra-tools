@@ -1,0 +1,14 @@
+project: savantenvs/sra-tools
+target: vdb-validate
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vdb-validate/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/sra/bin/vdb-validate.3.4.1 @@
+    timeout: 10
+    max_length: 131072
+    env:
+      HOME: /tmp
+      LC_ALL: C
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg

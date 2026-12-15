@@ -1,0 +1,14 @@
+project: savantenvs/sra-tools
+target: kar-plus
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/kar-plus/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/sra/bin/kar+.3.4.1 -t @@
+    timeout: 10
+    max_length: 131072
+    env:
+      HOME: /tmp
+      LC_ALL: C
+      NCBI_SETTINGS: /
+      VDB_CONFIG: /mayhem/mayhem/out/cfg
